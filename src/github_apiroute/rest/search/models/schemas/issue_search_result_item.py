@@ -31,8 +31,8 @@ class IssueSearchResultItem(BaseModel):
 
     model_config = ConfigDict(defer_build=True, populate_by_name=True, protected_namespaces=())
 
-    # The status of the issue, or `null` if it has none. Issue statuses are in preview and only
-    # available to accounts enrolled in the preview.
+    # The status of the issue, or `null` if it has none. Issue statuses are in public preview
+    # and subject to change.
     status: IssueSearchResultItemStatus | None = None
     url: str | None
     repository_url: str | None
@@ -52,6 +52,9 @@ class IssueSearchResultItem(BaseModel):
     user: NullableSimpleUser | None
     labels: list[IssueSearchResultItemLabelsItem] | None
     sub_issues_summary: SubIssuesSummary | None = None
+
+    # URL to get the parent issue of this issue, if it is a sub-issue
+    parent_issue_url: str | None = None
     issue_dependencies_summary: IssueDependenciesSummary | None = None
     issue_field_values: list[IssueFieldValue] | None = None
     state: str | None

@@ -86,8 +86,8 @@ class WebhookIssuesMilestonedIssue(BaseModel):
     issue_dependencies_summary: IssueDependenciesSummary | None = None
     issue_field_values: list[IssueFieldValue] | None = None
 
-    # The status of the issue, or `null` if it has none. Issue statuses are in preview and only
-    # available to accounts enrolled in the preview.
+    # The status of the issue, or `null` if it has none. Issue statuses are in public preview
+    # and subject to change.
     status: WebhookIssuesMilestonedIssueStatus | None = None
 
     # State of the issue; either 'open' or 'closed'

@@ -36,6 +36,13 @@ class CreateBudgetBudget(BaseModel):
     # The name of the entity to apply the budget to
     budget_entity_name: str | None = None
 
+    # The user login when the budget is scoped to a single user (`user` scope).
+    user: str | None = None
+
+    # The consumed amount for the specified user within the budget. Only included for
+    # `user`-scoped budgets.
+    consumed_amount: float | None = None
+
     # The budget amount in whole dollars. For license-based products, this represents the number
     # of licenses.
     budget_amount: int | None = None

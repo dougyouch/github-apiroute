@@ -28,6 +28,9 @@ class PullRequestReviewComment(BaseModel):
     # events.
     is_copilot_code_review: bool | None = None
 
+    # The Copilot code review severity of this comment, or null if unavailable.
+    copilot_code_review_severity: Literal["low", "medium", "high"] | None = None
+
     # Sources reported as contributing to this comment; may be incomplete. Not returned for
     # issue timeline events.
     copilot_code_review_sources: (

@@ -10,8 +10,8 @@ __all__ = ["WebhookIssuesLockedIssueStatus"]
 
 
 class WebhookIssuesLockedIssueStatus(BaseModel):
-    """The status of the issue, or `null` if it has none. Issue statuses are in preview and
-    only available to accounts enrolled in the preview.
+    """The status of the issue, or `null` if it has none. Issue statuses are in public
+    preview and subject to change.
     """
 
     model_config = ConfigDict(defer_build=True, populate_by_name=True, protected_namespaces=())

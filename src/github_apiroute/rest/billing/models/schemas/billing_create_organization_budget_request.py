@@ -22,8 +22,8 @@ class BillingCreateOrganizationBudgetRequest(BaseModel):
     # of licenses.
     budget_amount: int | None = None
 
-    # Whether to prevent additional spending once the budget is exceeded. For `user` and
-    # `multi_user_customer` scopes, this must be `true`.
+    # Whether to prevent additional spending once the budget is exceeded. Set to `false` for an
+    # alerting-only budget, including user-level scopes.
     prevent_further_usage: bool | None = None
     budget_alerting: BillingCreateOrganizationBudgetRequestBudgetAlerting | None = None
 

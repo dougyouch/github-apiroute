@@ -27,6 +27,9 @@ class ReviewComment(BaseModel):
     # Whether this comment was produced by Copilot code review.
     is_copilot_code_review: bool | None = None
 
+    # The Copilot code review severity of this comment, or null if unavailable.
+    copilot_code_review_severity: Literal["low", "medium", "high"] | None = None
+
     # Sources reported as contributing to this comment; may be incomplete.
     copilot_code_review_sources: list[ReviewCommentCopilotCodeReviewSourcesItem] | None = None
     url: str | None

@@ -4,6 +4,8 @@
 
 from __future__ import annotations
 
+from typing import Any
+
 from pydantic import BaseModel, ConfigDict
 
 __all__ = ["ReposCreateUsingTemplateRequest"]
@@ -28,3 +30,8 @@ class ReposCreateUsingTemplateRequest(BaseModel):
 
     # Either `true` to create a new private repository or `false` to create a new public one.
     private: bool | None = None
+
+    # The custom properties for the new repository. The keys are the custom property names, and
+    # the values are the corresponding custom property values. During rollout, this parameter is
+    # available only for organization-owned repositories when template repository custom
+    custom_properties: dict[str, Any] | None = None
