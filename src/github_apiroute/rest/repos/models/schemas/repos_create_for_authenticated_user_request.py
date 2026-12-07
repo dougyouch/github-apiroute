@@ -91,3 +91,8 @@ class ReposCreateForAuthenticatedUserRequest(BaseModel):
 
     # Whether this repository acts as a template that can be used to generate new repositories.
     is_template: bool | None = None
+
+    # The hash algorithm to be used for this repository. This value cannot be changed after
+    # repository creation. - `sha1` - Use the SHA-1 hash algorithm. - `sha256` - Use the SHA-256
+    # hash algorithm, which requires Git 2.30 or newer. > [!NOTE] > Repositories with the
+    hash_algorithm: Literal["sha1", "sha256"] | None = None

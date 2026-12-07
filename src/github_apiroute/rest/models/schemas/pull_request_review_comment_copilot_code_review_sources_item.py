@@ -15,7 +15,7 @@ class PullRequestReviewCommentCopilotCodeReviewSourcesItem(BaseModel):
     model_config = ConfigDict(defer_build=True, populate_by_name=True, protected_namespaces=())
 
     # The kind of contributing source.
-    kind: Literal["SKILL", "MCP", "CUSTOM_INSTRUCTIONS"] | None
+    kind: Literal["SKILL", "MCP", "CUSTOM_INSTRUCTIONS", "CUSTOM_AGENT"] | None
 
     # The reported source name, or "custom instructions" for CUSTOM_INSTRUCTIONS. Copilot
     # Dreaming's reviewer agent and checks skill are reported as one SKILL source named "Copilot
@@ -24,3 +24,13 @@ class PullRequestReviewCommentCopilotCodeReviewSourcesItem(BaseModel):
 
     # The validated repository-relative source path, if available. Commit OIDs are not exposed.
     path: str | None = None
+
+    # The opaque identifier for a contributing custom agent. Agents with the same display name
+    # can have different identifiers.
+    contributor_id: str | None = None
+
+    # Where the custom agent comes from, if known.
+    scope: Literal["REPOSITORY", "ORGANIZATION", "ENTERPRISE", "PLUGIN"] | None = None
+
+    # The display name of the plugin that supplied the custom agent, if known.
+    plugin_name: str | None = None

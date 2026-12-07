@@ -363,6 +363,7 @@ if TYPE_CHECKING:
     )
     from .schemas.actions_rule import ActionsRule
     from .schemas.actions_rule_params_actor import ActionsRuleParamsActor
+    from .schemas.actions_rule_require_lockfile import ActionsRuleRequireLockfile
     from .schemas.actions_rule_restrict_action_events import ActionsRuleRestrictActionEvents
     from .schemas.actions_rule_restrict_action_events_parameters import (
         ActionsRuleRestrictActionEventsParameters,
@@ -645,6 +646,7 @@ __all__ = [
     "ActionsReviewPendingDeploymentsForRunRequest",
     "ActionsRule",
     "ActionsRuleParamsActor",
+    "ActionsRuleRequireLockfile",
     "ActionsRuleRestrictActionEvents",
     "ActionsRuleRestrictActionEventsParameters",
     "ActionsRuleRestrictActionsActors",
@@ -878,6 +880,7 @@ __getattr__, __dir__ = lazy_exports(
         "ActionsReviewPendingDeploymentsForRunRequest": ".schemas.actions_review_pending_deployments_for_run_request",
         "ActionsRule": ".schemas.actions_rule",
         "ActionsRuleParamsActor": ".schemas.actions_rule_params_actor",
+        "ActionsRuleRequireLockfile": ".schemas.actions_rule_require_lockfile",
         "ActionsRuleRestrictActionEvents": ".schemas.actions_rule_restrict_action_events",
         "ActionsRuleRestrictActionEventsParameters": ".schemas.actions_rule_restrict_action_events_parameters",
         "ActionsRuleRestrictActionsActors": ".schemas.actions_rule_restrict_actions_actors",

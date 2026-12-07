@@ -54,6 +54,83 @@ class AgentAutomationsSection(Section):
 
     @route(
         "GET",
+        "/agents/repos/{owner}/{repo}/automation-tags",
+        operation="agent-automations/list-repo-automation-tags",
+    )
+    def list_repo_automation_tags(
+        self,
+        owner: str,
+        repo: str,
+        *,
+        page: Annotated[int | None, Query("page")] = None,
+        per_page: Annotated[int | None, Query("per_page")] = None,
+    ) -> dict[str, Any]:
+        """List automation tags in a repository"""
+        ...
+
+    @route(
+        "POST",
+        "/agents/repos/{owner}/{repo}/automation-tags",
+        operation="agent-automations/create-repo-automation-tag",
+    )
+    def create_repo_automation_tag(
+        self,
+        owner: str,
+        repo: str,
+        *,
+        body: dict[str, Any],
+    ) -> dict[str, Any]:
+        """Create an automation tag in a repository"""
+        ...
+
+    @route(
+        "GET",
+        "/agents/repos/{owner}/{repo}/automation-tags/{tag_id}",
+        operation="agent-automations/get-repo-automation-tag",
+    )
+    def get_repo_automation_tag(
+        self,
+        owner: str,
+        repo: str,
+        tag_id: str,
+    ) -> dict[str, Any]:
+        """Get an automation tag in a repository"""
+        ...
+
+    @route(
+        "DELETE",
+        "/agents/repos/{owner}/{repo}/automation-tags/{tag_id}",
+        operation="agent-automations/delete-repo-automation-tag",
+    )
+    def delete_repo_automation_tag(
+        self,
+        owner: str,
+        repo: str,
+        tag_id: str,
+        *,
+        expected_tag_version: Annotated[str, Query("expected_tag_version")],
+    ) -> None:
+        """Delete an automation tag in a repository"""
+        ...
+
+    @route(
+        "PATCH",
+        "/agents/repos/{owner}/{repo}/automation-tags/{tag_id}",
+        operation="agent-automations/update-repo-automation-tag",
+    )
+    def update_repo_automation_tag(
+        self,
+        owner: str,
+        repo: str,
+        tag_id: str,
+        *,
+        body: dict[str, Any],
+    ) -> dict[str, Any]:
+        """Update an automation tag in a repository"""
+        ...
+
+    @route(
+        "GET",
         "/agents/repos/{owner}/{repo}/automations",
         operation="agent-automations/list-repo-automations",
     )
@@ -65,6 +142,10 @@ class AgentAutomationsSection(Section):
         page: Annotated[int | None, Query("page")] = None,
         per_page: Annotated[int | None, Query("per_page")] = None,
         type_: Annotated[Literal["personal", "shared"] | None, Query("type")] = None,
+        tag_id: Annotated[str | None, Query("tag_id")] = None,
+        is_tag_membership_included: Annotated[
+            bool | None, Query("is_tag_membership_included")
+        ] = None,
     ) -> dict[str, Any]:
         """List automations for a repository"""
         ...
@@ -83,6 +164,10 @@ class AgentAutomationsSection(Section):
         page: Annotated[int | None, Query("page")] = None,
         per_page: Annotated[int | None, Query("per_page")] = None,
         type_: Annotated[Literal["personal", "shared"] | None, Query("type")] = None,
+        tag_id: Annotated[str | None, Query("tag_id")] = None,
+        is_tag_membership_included: Annotated[
+            bool | None, Query("is_tag_membership_included")
+        ] = None,
     ) -> Iterator[dict[str, Any]]:
         """List automations for a repository
 
@@ -141,6 +226,10 @@ class AgentAutomationsSection(Section):
         owner: str,
         repo: str,
         automation_id: str,
+        *,
+        is_tag_membership_included: Annotated[
+            bool | None, Query("is_tag_membership_included")
+        ] = None,
     ) -> dict[str, Any]:
         """Get an automation"""
         ...
@@ -205,6 +294,40 @@ class AgentAutomationsSection(Section):
         revision_id: str,
     ) -> dict[str, Any]:
         """Get an automation revision"""
+        ...
+
+    @route(
+        "PUT",
+        "/agents/repos/{owner}/{repo}/automations/{automation_id}/tags/{tag_id}",
+        operation="agent-automations/attach-automation-tag",
+    )
+    def attach_automation_tag(
+        self,
+        owner: str,
+        repo: str,
+        automation_id: str,
+        tag_id: str,
+        *,
+        body: dict[str, Any],
+    ) -> dict[str, Any]:
+        """Attach an automation tag"""
+        ...
+
+    @route(
+        "DELETE",
+        "/agents/repos/{owner}/{repo}/automations/{automation_id}/tags/{tag_id}",
+        operation="agent-automations/detach-automation-tag",
+    )
+    def detach_automation_tag(
+        self,
+        owner: str,
+        repo: str,
+        automation_id: str,
+        tag_id: str,
+        *,
+        expected_tag_membership_version: Annotated[str, Query("expected_tag_membership_version")],
+    ) -> dict[str, Any]:
+        """Detach an automation tag"""
         ...
 
     @route(

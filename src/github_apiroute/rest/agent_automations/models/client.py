@@ -10,21 +10,30 @@ from apiroute import TypedClient
 
 if TYPE_CHECKING:
     from .models import (
+        AgentAutomationsAttachAutomationTagRequest,
+        AgentAutomationsAttachAutomationTagResponse,
         AgentAutomationsCreateRepoAutomationRequest,
         AgentAutomationsCreateRepoAutomationResponse,
+        AgentAutomationsCreateRepoAutomationTagRequest,
+        AgentAutomationsCreateRepoAutomationTagResponse,
         AgentAutomationsCreateRepoAutomationTaskRequest,
         AgentAutomationsCreateRepoAutomationTaskResponse,
+        AgentAutomationsDetachAutomationTagResponse,
         AgentAutomationsEditRepoAutomationRequest,
         AgentAutomationsEditRepoAutomationResponse,
         AgentAutomationsGetAutomationRevisionResponse,
         AgentAutomationsGetRepoAutomationResponse,
+        AgentAutomationsGetRepoAutomationTagResponse,
         AgentAutomationsListAutomationRevisionsResponse,
         AgentAutomationsListAutomationsResponseItem,
         AgentAutomationsListAvailableRepoAutomationToolsResponse,
         AgentAutomationsListAvailableRepoAutomationTriggersResponseItem,
         AgentAutomationsListRepoAutomationsResponse,
         AgentAutomationsListRepoAutomationsResponseAutomationsItem,
+        AgentAutomationsListRepoAutomationTagsResponse,
         AgentAutomationsListRepoAutomationTasksResponse,
+        AgentAutomationsUpdateRepoAutomationTagRequest,
+        AgentAutomationsUpdateRepoAutomationTagResponse,
     )
 
 
@@ -63,6 +72,91 @@ class AgentAutomationsModels(TypedClient):
             type_=type_,
         )
 
+    def list_repo_automation_tags(
+        self,
+        owner: str,
+        repo: str,
+        *,
+        page: int | None = None,
+        per_page: int | None = None,
+    ) -> AgentAutomationsListRepoAutomationTagsResponse:
+        """List automation tags in a repository"""
+        return self._call(
+            "list_repo_automation_tags",
+            "AgentAutomationsListRepoAutomationTagsResponse",
+            owner=owner,
+            repo=repo,
+            page=page,
+            per_page=per_page,
+        )
+
+    def create_repo_automation_tag(
+        self,
+        owner: str,
+        repo: str,
+        *,
+        body: AgentAutomationsCreateRepoAutomationTagRequest,
+    ) -> AgentAutomationsCreateRepoAutomationTagResponse:
+        """Create an automation tag in a repository"""
+        return self._call(
+            "create_repo_automation_tag",
+            "AgentAutomationsCreateRepoAutomationTagResponse",
+            owner=owner,
+            repo=repo,
+            body=body,
+        )
+
+    def get_repo_automation_tag(
+        self,
+        owner: str,
+        repo: str,
+        tag_id: str,
+    ) -> AgentAutomationsGetRepoAutomationTagResponse:
+        """Get an automation tag in a repository"""
+        return self._call(
+            "get_repo_automation_tag",
+            "AgentAutomationsGetRepoAutomationTagResponse",
+            owner=owner,
+            repo=repo,
+            tag_id=tag_id,
+        )
+
+    def delete_repo_automation_tag(
+        self,
+        owner: str,
+        repo: str,
+        tag_id: str,
+        *,
+        expected_tag_version: str,
+    ) -> None:
+        """Delete an automation tag in a repository"""
+        return self._call(
+            "delete_repo_automation_tag",
+            None,
+            owner=owner,
+            repo=repo,
+            tag_id=tag_id,
+            expected_tag_version=expected_tag_version,
+        )
+
+    def update_repo_automation_tag(
+        self,
+        owner: str,
+        repo: str,
+        tag_id: str,
+        *,
+        body: AgentAutomationsUpdateRepoAutomationTagRequest,
+    ) -> AgentAutomationsUpdateRepoAutomationTagResponse:
+        """Update an automation tag in a repository"""
+        return self._call(
+            "update_repo_automation_tag",
+            "AgentAutomationsUpdateRepoAutomationTagResponse",
+            owner=owner,
+            repo=repo,
+            tag_id=tag_id,
+            body=body,
+        )
+
     def list_repo_automations(
         self,
         owner: str,
@@ -71,6 +165,8 @@ class AgentAutomationsModels(TypedClient):
         page: int | None = None,
         per_page: int | None = None,
         type_: Literal["personal", "shared"] | None = None,
+        tag_id: str | None = None,
+        is_tag_membership_included: bool | None = None,
     ) -> AgentAutomationsListRepoAutomationsResponse:
         """List automations for a repository"""
         return self._call(
@@ -81,6 +177,8 @@ class AgentAutomationsModels(TypedClient):
             page=page,
             per_page=per_page,
             type_=type_,
+            tag_id=tag_id,
+            is_tag_membership_included=is_tag_membership_included,
         )
 
     def list_repo_automations_all(
@@ -91,6 +189,8 @@ class AgentAutomationsModels(TypedClient):
         page: int | None = None,
         per_page: int | None = None,
         type_: Literal["personal", "shared"] | None = None,
+        tag_id: str | None = None,
+        is_tag_membership_included: bool | None = None,
     ) -> Iterator[AgentAutomationsListRepoAutomationsResponseAutomationsItem]:
         """List automations for a repository"""
         return self._paginate(
@@ -101,6 +201,8 @@ class AgentAutomationsModels(TypedClient):
             page=page,
             per_page=per_page,
             type_=type_,
+            tag_id=tag_id,
+            is_tag_membership_included=is_tag_membership_included,
         )
 
     def create_repo_automation(
@@ -150,6 +252,8 @@ class AgentAutomationsModels(TypedClient):
         owner: str,
         repo: str,
         automation_id: str,
+        *,
+        is_tag_membership_included: bool | None = None,
     ) -> AgentAutomationsGetRepoAutomationResponse:
         """Get an automation"""
         return self._call(
@@ -158,6 +262,7 @@ class AgentAutomationsModels(TypedClient):
             owner=owner,
             repo=repo,
             automation_id=automation_id,
+            is_tag_membership_included=is_tag_membership_included,
         )
 
     def delete_repo_automation(
@@ -224,6 +329,46 @@ class AgentAutomationsModels(TypedClient):
             repo=repo,
             automation_id=automation_id,
             revision_id=revision_id,
+        )
+
+    def attach_automation_tag(
+        self,
+        owner: str,
+        repo: str,
+        automation_id: str,
+        tag_id: str,
+        *,
+        body: AgentAutomationsAttachAutomationTagRequest,
+    ) -> AgentAutomationsAttachAutomationTagResponse:
+        """Attach an automation tag"""
+        return self._call(
+            "attach_automation_tag",
+            "AgentAutomationsAttachAutomationTagResponse",
+            owner=owner,
+            repo=repo,
+            automation_id=automation_id,
+            tag_id=tag_id,
+            body=body,
+        )
+
+    def detach_automation_tag(
+        self,
+        owner: str,
+        repo: str,
+        automation_id: str,
+        tag_id: str,
+        *,
+        expected_tag_membership_version: str,
+    ) -> AgentAutomationsDetachAutomationTagResponse:
+        """Detach an automation tag"""
+        return self._call(
+            "detach_automation_tag",
+            "AgentAutomationsDetachAutomationTagResponse",
+            owner=owner,
+            repo=repo,
+            automation_id=automation_id,
+            tag_id=tag_id,
+            expected_tag_membership_version=expected_tag_membership_version,
         )
 
     def list_repo_automation_tasks(

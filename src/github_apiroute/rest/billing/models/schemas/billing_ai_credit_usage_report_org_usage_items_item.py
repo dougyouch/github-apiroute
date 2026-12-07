@@ -44,3 +44,21 @@ class BillingAiCreditUsageReportOrgUsageItemsItem(BaseModel):
 
     # Net amount of the usage line item.
     net_amount: float | None = Field(alias="netAmount")
+
+    # Raw input tokens, without pricing or discount adjustments.
+    token_input: int | None = Field(None, alias="tokenInput")
+
+    # Raw output tokens, without pricing or discount adjustments.
+    token_output: int | None = Field(None, alias="tokenOutput")
+
+    # Raw image input tokens, without pricing or discount adjustments.
+    token_image_input: int | None = Field(None, alias="tokenImageInput")
+
+    # Raw image output tokens, without pricing or discount adjustments.
+    token_image_output: int | None = Field(None, alias="tokenImageOutput")
+
+    # Raw cache read tokens, without pricing or discount adjustments.
+    token_cache_read: int | None = Field(None, alias="tokenCacheRead")
+
+    # Raw cache creation tokens, excluding extended cache creation.
+    token_cache_write: int | None = Field(None, alias="tokenCacheWrite")

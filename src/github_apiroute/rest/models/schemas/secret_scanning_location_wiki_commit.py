@@ -33,13 +33,13 @@ class SecretScanningLocationWikiCommit(BaseModel):
     # 8-bit ASCII.
     end_column: float | None
 
-    # SHA-1 hash ID of the associated blob
+    # Object ID of the associated blob
     blob_sha: str | None
 
     # The GitHub URL to get the associated wiki page
     page_url: str | None
 
-    # SHA-1 hash ID of the associated commit
+    # Object ID of the associated commit
     commit_sha: str | None
 
     # The GitHub URL to get the associated wiki commit

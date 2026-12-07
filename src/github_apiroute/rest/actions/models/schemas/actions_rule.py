@@ -4,6 +4,7 @@
 
 from __future__ import annotations
 
+from .actions_rule_require_lockfile import ActionsRuleRequireLockfile
 from .actions_rule_restrict_action_events import ActionsRuleRestrictActionEvents
 from .actions_rule_restrict_actions_actors import ActionsRuleRestrictActionsActors
 
@@ -11,4 +12,6 @@ __all__ = ["ActionsRule"]
 
 
 # An actions rule.
-ActionsRule = ActionsRuleRestrictActionsActors | ActionsRuleRestrictActionEvents
+ActionsRule = (
+    ActionsRuleRestrictActionsActors | ActionsRuleRestrictActionEvents | ActionsRuleRequireLockfile
+)

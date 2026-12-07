@@ -7,6 +7,12 @@ from typing import TYPE_CHECKING
 from apiroute import lazy_exports
 
 if TYPE_CHECKING:
+    from .schemas.agent_automations_attach_automation_tag_request import (
+        AgentAutomationsAttachAutomationTagRequest,
+    )
+    from .schemas.agent_automations_attach_automation_tag_response import (
+        AgentAutomationsAttachAutomationTagResponse,
+    )
     from .schemas.agent_automations_create_repo_automation_request import (
         AgentAutomationsCreateRepoAutomationRequest,
     )
@@ -220,11 +226,20 @@ if TYPE_CHECKING:
     from .schemas.agent_automations_create_repo_automation_response_triggers_workflow_run import (
         AgentAutomationsCreateRepoAutomationResponseTriggersWorkflowRun,
     )
+    from .schemas.agent_automations_create_repo_automation_tag_request import (
+        AgentAutomationsCreateRepoAutomationTagRequest,
+    )
+    from .schemas.agent_automations_create_repo_automation_tag_response import (
+        AgentAutomationsCreateRepoAutomationTagResponse,
+    )
     from .schemas.agent_automations_create_repo_automation_task_request import (
         AgentAutomationsCreateRepoAutomationTaskRequest,
     )
     from .schemas.agent_automations_create_repo_automation_task_response import (
         AgentAutomationsCreateRepoAutomationTaskResponse,
+    )
+    from .schemas.agent_automations_detach_automation_tag_response import (
+        AgentAutomationsDetachAutomationTagResponse,
     )
     from .schemas.agent_automations_edit_repo_automation_request import (
         AgentAutomationsEditRepoAutomationRequest,
@@ -664,6 +679,9 @@ if TYPE_CHECKING:
     from .schemas.agent_automations_get_repo_automation_response_triggers_workflow_run import (
         AgentAutomationsGetRepoAutomationResponseTriggersWorkflowRun,
     )
+    from .schemas.agent_automations_get_repo_automation_tag_response import (
+        AgentAutomationsGetRepoAutomationTagResponse,
+    )
     from .schemas.agent_automations_list_automation_revisions_response import (
         AgentAutomationsListAutomationRevisionsResponse,
     )
@@ -928,6 +946,12 @@ if TYPE_CHECKING:
     from .schemas.agent_automations_list_available_repo_automation_triggers_response_item_fields_item_schema_option3 import (
         AgentAutomationsListAvailableRepoAutomationTriggersResponseItemFieldsItemSchemaOption3,
     )
+    from .schemas.agent_automations_list_repo_automation_tags_response import (
+        AgentAutomationsListRepoAutomationTagsResponse,
+    )
+    from .schemas.agent_automations_list_repo_automation_tags_response_tags_item import (
+        AgentAutomationsListRepoAutomationTagsResponseTagsItem,
+    )
     from .schemas.agent_automations_list_repo_automation_tasks_response import (
         AgentAutomationsListRepoAutomationTasksResponse,
     )
@@ -1072,8 +1096,16 @@ if TYPE_CHECKING:
     from .schemas.agent_automations_list_repo_automations_response_automations_item_triggers_workflow_run import (
         AgentAutomationsListRepoAutomationsResponseAutomationsItemTriggersWorkflowRun,
     )
+    from .schemas.agent_automations_update_repo_automation_tag_request import (
+        AgentAutomationsUpdateRepoAutomationTagRequest,
+    )
+    from .schemas.agent_automations_update_repo_automation_tag_response import (
+        AgentAutomationsUpdateRepoAutomationTagResponse,
+    )
 
 __all__ = [
+    "AgentAutomationsAttachAutomationTagRequest",
+    "AgentAutomationsAttachAutomationTagResponse",
     "AgentAutomationsCreateRepoAutomationRequest",
     "AgentAutomationsCreateRepoAutomationRequestTriggers",
     "AgentAutomationsCreateRepoAutomationRequestTriggersAutomationCompleted",
@@ -1145,8 +1177,11 @@ __all__ = [
     "AgentAutomationsCreateRepoAutomationResponseTriggersSecretScanningAlert",
     "AgentAutomationsCreateRepoAutomationResponseTriggersSubIssueAdded",
     "AgentAutomationsCreateRepoAutomationResponseTriggersWorkflowRun",
+    "AgentAutomationsCreateRepoAutomationTagRequest",
+    "AgentAutomationsCreateRepoAutomationTagResponse",
     "AgentAutomationsCreateRepoAutomationTaskRequest",
     "AgentAutomationsCreateRepoAutomationTaskResponse",
+    "AgentAutomationsDetachAutomationTagResponse",
     "AgentAutomationsEditRepoAutomationRequest",
     "AgentAutomationsEditRepoAutomationRequestTriggers",
     "AgentAutomationsEditRepoAutomationRequestTriggersAutomationCompleted",
@@ -1293,6 +1328,7 @@ __all__ = [
     "AgentAutomationsGetRepoAutomationResponseTriggersSecretScanningAlert",
     "AgentAutomationsGetRepoAutomationResponseTriggersSubIssueAdded",
     "AgentAutomationsGetRepoAutomationResponseTriggersWorkflowRun",
+    "AgentAutomationsGetRepoAutomationTagResponse",
     "AgentAutomationsListAutomationRevisionsResponse",
     "AgentAutomationsListAutomationRevisionsResponseRevisionsItem",
     "AgentAutomationsListAutomationRevisionsResponseRevisionsItemCreator",
@@ -1381,6 +1417,8 @@ __all__ = [
     "AgentAutomationsListAvailableRepoAutomationTriggersResponseItemFieldsItemSchemaOption2",
     "AgentAutomationsListAvailableRepoAutomationTriggersResponseItemFieldsItemSchemaOption2Items",
     "AgentAutomationsListAvailableRepoAutomationTriggersResponseItemFieldsItemSchemaOption3",
+    "AgentAutomationsListRepoAutomationTagsResponse",
+    "AgentAutomationsListRepoAutomationTagsResponseTagsItem",
     "AgentAutomationsListRepoAutomationTasksResponse",
     "AgentAutomationsListRepoAutomationTasksResponseTasksItem",
     "AgentAutomationsListRepoAutomationTasksResponseTasksItemArtifactsItem",
@@ -1429,11 +1467,15 @@ __all__ = [
     "AgentAutomationsListRepoAutomationsResponseAutomationsItemTriggersSecretScanningAlert",
     "AgentAutomationsListRepoAutomationsResponseAutomationsItemTriggersSubIssueAdded",
     "AgentAutomationsListRepoAutomationsResponseAutomationsItemTriggersWorkflowRun",
+    "AgentAutomationsUpdateRepoAutomationTagRequest",
+    "AgentAutomationsUpdateRepoAutomationTagResponse",
 ]
 
 __getattr__, __dir__ = lazy_exports(
     __name__,
     {
+        "AgentAutomationsAttachAutomationTagRequest": ".schemas.agent_automations_attach_automation_tag_request",
+        "AgentAutomationsAttachAutomationTagResponse": ".schemas.agent_automations_attach_automation_tag_response",
         "AgentAutomationsCreateRepoAutomationRequest": ".schemas.agent_automations_create_repo_automation_request",
         "AgentAutomationsCreateRepoAutomationRequestTriggers": ".schemas.agent_automations_create_repo_automation_request_triggers",
         "AgentAutomationsCreateRepoAutomationRequestTriggersAutomationCompleted": ".schemas.agent_automations_create_repo_automation_request_triggers_automation_completed",
@@ -1505,8 +1547,11 @@ __getattr__, __dir__ = lazy_exports(
         "AgentAutomationsCreateRepoAutomationResponseTriggersSecretScanningAlert": ".schemas.agent_automations_create_repo_automation_response_triggers_secret_scanning_alert",
         "AgentAutomationsCreateRepoAutomationResponseTriggersSubIssueAdded": ".schemas.agent_automations_create_repo_automation_response_triggers_sub_issue_added",
         "AgentAutomationsCreateRepoAutomationResponseTriggersWorkflowRun": ".schemas.agent_automations_create_repo_automation_response_triggers_workflow_run",
+        "AgentAutomationsCreateRepoAutomationTagRequest": ".schemas.agent_automations_create_repo_automation_tag_request",
+        "AgentAutomationsCreateRepoAutomationTagResponse": ".schemas.agent_automations_create_repo_automation_tag_response",
         "AgentAutomationsCreateRepoAutomationTaskRequest": ".schemas.agent_automations_create_repo_automation_task_request",
         "AgentAutomationsCreateRepoAutomationTaskResponse": ".schemas.agent_automations_create_repo_automation_task_response",
+        "AgentAutomationsDetachAutomationTagResponse": ".schemas.agent_automations_detach_automation_tag_response",
         "AgentAutomationsEditRepoAutomationRequest": ".schemas.agent_automations_edit_repo_automation_request",
         "AgentAutomationsEditRepoAutomationRequestTriggers": ".schemas.agent_automations_edit_repo_automation_request_triggers",
         "AgentAutomationsEditRepoAutomationRequestTriggersAutomationCompleted": ".schemas.agent_automations_edit_repo_automation_request_triggers_automation_completed",
@@ -1653,6 +1698,7 @@ __getattr__, __dir__ = lazy_exports(
         "AgentAutomationsGetRepoAutomationResponseTriggersSecretScanningAlert": ".schemas.agent_automations_get_repo_automation_response_triggers_secret_scanning_alert",
         "AgentAutomationsGetRepoAutomationResponseTriggersSubIssueAdded": ".schemas.agent_automations_get_repo_automation_response_triggers_sub_issue_added",
         "AgentAutomationsGetRepoAutomationResponseTriggersWorkflowRun": ".schemas.agent_automations_get_repo_automation_response_triggers_workflow_run",
+        "AgentAutomationsGetRepoAutomationTagResponse": ".schemas.agent_automations_get_repo_automation_tag_response",
         "AgentAutomationsListAutomationRevisionsResponse": ".schemas.agent_automations_list_automation_revisions_response",
         "AgentAutomationsListAutomationRevisionsResponseRevisionsItem": ".schemas.agent_automations_list_automation_revisions_response_revisions_item",
         "AgentAutomationsListAutomationRevisionsResponseRevisionsItemCreator": ".schemas.agent_automations_list_automation_revisions_response_revisions_item_creator",
@@ -1741,6 +1787,8 @@ __getattr__, __dir__ = lazy_exports(
         "AgentAutomationsListAvailableRepoAutomationTriggersResponseItemFieldsItemSchemaOption2": ".schemas.agent_automations_list_available_repo_automation_triggers_response_item_fields_item_schema_option2",
         "AgentAutomationsListAvailableRepoAutomationTriggersResponseItemFieldsItemSchemaOption2Items": ".schemas.agent_automations_list_available_repo_automation_triggers_response_item_fields_item_schema_option2_items",
         "AgentAutomationsListAvailableRepoAutomationTriggersResponseItemFieldsItemSchemaOption3": ".schemas.agent_automations_list_available_repo_automation_triggers_response_item_fields_item_schema_option3",
+        "AgentAutomationsListRepoAutomationTagsResponse": ".schemas.agent_automations_list_repo_automation_tags_response",
+        "AgentAutomationsListRepoAutomationTagsResponseTagsItem": ".schemas.agent_automations_list_repo_automation_tags_response_tags_item",
         "AgentAutomationsListRepoAutomationTasksResponse": ".schemas.agent_automations_list_repo_automation_tasks_response",
         "AgentAutomationsListRepoAutomationTasksResponseTasksItem": ".schemas.agent_automations_list_repo_automation_tasks_response_tasks_item",
         "AgentAutomationsListRepoAutomationTasksResponseTasksItemArtifactsItem": ".schemas.agent_automations_list_repo_automation_tasks_response_tasks_item_artifacts_item",
@@ -1789,5 +1837,7 @@ __getattr__, __dir__ = lazy_exports(
         "AgentAutomationsListRepoAutomationsResponseAutomationsItemTriggersSecretScanningAlert": ".schemas.agent_automations_list_repo_automations_response_automations_item_triggers_secret_scanning_alert",
         "AgentAutomationsListRepoAutomationsResponseAutomationsItemTriggersSubIssueAdded": ".schemas.agent_automations_list_repo_automations_response_automations_item_triggers_sub_issue_added",
         "AgentAutomationsListRepoAutomationsResponseAutomationsItemTriggersWorkflowRun": ".schemas.agent_automations_list_repo_automations_response_automations_item_triggers_workflow_run",
+        "AgentAutomationsUpdateRepoAutomationTagRequest": ".schemas.agent_automations_update_repo_automation_tag_request",
+        "AgentAutomationsUpdateRepoAutomationTagResponse": ".schemas.agent_automations_update_repo_automation_tag_response",
     },
 )

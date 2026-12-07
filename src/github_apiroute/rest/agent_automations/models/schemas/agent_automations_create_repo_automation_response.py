@@ -26,6 +26,19 @@ class AgentAutomationsCreateRepoAutomationResponse(BaseModel):
     # The unique identifier of the automation.
     id: str | None
 
+    # Active tag IDs on a repository read that includes tag membership fields. Empty does not
+    # exclude unavailable stored references; unavailable_tag_ids lists those references. Absent
+    # is not evidence that the automation is untagged.
+    tag_ids: list[str] | None = None
+
+    # Stored IDs with no active same-scope catalog entry, returned alongside tag_ids on a
+    # repository read that includes tag membership fields. These references count toward the
+    # one-group limit and can be explicitly detached. No names or other catalog metadata are
+    unavailable_tag_ids: list[str] | None = None
+
+    # Opaque membership version, separate from catalog and automation revision versions.
+    tag_membership_version: str | None = None
+
     # The name of the automation.
     name: str | None
 

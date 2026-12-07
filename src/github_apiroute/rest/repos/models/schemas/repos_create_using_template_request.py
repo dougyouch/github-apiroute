@@ -32,6 +32,6 @@ class ReposCreateUsingTemplateRequest(BaseModel):
     private: bool | None = None
 
     # The custom properties for the new repository. The keys are the custom property names, and
-    # the values are the corresponding custom property values. During rollout, this parameter is
-    # available only for organization-owned repositories when template repository custom
+    # the values are the corresponding custom property values. This parameter is only supported
+    # for organization-owned repositories. Providing it when the owner is a user returns HTTP
     custom_properties: dict[str, Any] | None = None

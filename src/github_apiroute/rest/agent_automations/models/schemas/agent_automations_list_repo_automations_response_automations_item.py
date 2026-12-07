@@ -29,6 +29,20 @@ class AgentAutomationsListRepoAutomationsResponseAutomationsItem(BaseModel):
     # The unique identifier of the automation.
     id: str | None
 
+    # Active tag IDs when tag membership fields are included. Empty means no active tags, not
+    # necessarily no stored references; unavailable_tag_ids lists the others. Absent means
+    # membership was not requested or is unavailable in a legacy response.
+    tag_ids: list[str] | None = None
+
+    # Stored IDs with no active same-scope catalog entry, returned alongside tag_ids. They count
+    # toward the one-group limit and can be explicitly detached. No names or other catalog
+    # metadata are returned. Absent means membership was not requested or is unavailable in a
+    unavailable_tag_ids: list[str] | None = None
+
+    # Opaque membership version accompanying tag_ids. Catalog changes can change active IDs
+    # without changing this token.
+    tag_membership_version: str | None = None
+
     # The name of the automation.
     name: str | None
 

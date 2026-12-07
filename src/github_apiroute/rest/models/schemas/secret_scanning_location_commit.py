@@ -33,13 +33,13 @@ class SecretScanningLocationCommit(BaseModel):
     # 8BIT ASCII
     end_column: float | None
 
-    # SHA-1 hash ID of the associated blob
+    # Object ID of the associated blob
     blob_sha: str | None
 
     # The API URL to get the associated blob resource
     blob_url: str | None
 
-    # SHA-1 hash ID of the associated commit
+    # Object ID of the associated commit
     commit_sha: str | None
 
     # The API URL to get the associated commit resource

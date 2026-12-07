@@ -12,7 +12,7 @@ __all__ = ["SecretScanningCustomPatternValidationError"]
 
 
 class SecretScanningCustomPatternValidationError(BaseModel):
-    """A validation error for a custom pattern in a batch operation."""
+    """A validation error for a custom pattern in a bulk operation."""
 
     model_config = ConfigDict(defer_build=True, populate_by_name=True, protected_namespaces=())
 

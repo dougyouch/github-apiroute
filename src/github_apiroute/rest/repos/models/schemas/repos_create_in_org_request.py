@@ -106,6 +106,11 @@ class ReposCreateInOrgRequest(BaseModel):
     # commit message.
     merge_commit_message: Literal["PR_BODY", "PR_TITLE", "BLANK"] | None = None
 
+    # The hash algorithm to be used for this repository. This value cannot be changed after
+    # repository creation. - `sha1` - Use the SHA-1 hash algorithm. - `sha256` - Use the SHA-256
+    # hash algorithm, which requires Git 2.30 or newer. > [!NOTE] > Repositories with the
+    hash_algorithm: Literal["sha1", "sha256"] | None = None
+
     # The custom properties for the new repository. The keys are the custom property names, and
     # the values are the corresponding custom property values.
     custom_properties: dict[str, Any] | None = None
