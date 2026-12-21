@@ -17,7 +17,9 @@ if TYPE_CHECKING:
     )
     from .schemas.organization_secret_scanning_alert import OrganizationSecretScanningAlert
     from .schemas.secret_scanning_alert import SecretScanningAlert
-    from .schemas.secret_scanning_alert_resolution import SecretScanningAlertResolution
+    from .schemas.secret_scanning_alert_resolution_response import (
+        SecretScanningAlertResolutionResponse,
+    )
     from .schemas.secret_scanning_alert_state import SecretScanningAlertState
     from .schemas.secret_scanning_alert_with_metadata import SecretScanningAlertWithMetadata
     from .schemas.secret_scanning_bulk_create_org_custom_patterns_request import (
@@ -107,7 +109,7 @@ __all__ = [
     "NullableSecretScanningFirstDetectedLocation",
     "OrganizationSecretScanningAlert",
     "SecretScanningAlert",
-    "SecretScanningAlertResolution",
+    "SecretScanningAlertResolutionResponse",
     "SecretScanningAlertState",
     "SecretScanningAlertWithMetadata",
     "SecretScanningBulkCreateOrgCustomPatternsRequest",
@@ -152,7 +154,7 @@ __getattr__, __dir__ = lazy_exports(
         "NullableSecretScanningFirstDetectedLocation": ".schemas.nullable_secret_scanning_first_detected_location",
         "OrganizationSecretScanningAlert": ".schemas.organization_secret_scanning_alert",
         "SecretScanningAlert": ".schemas.secret_scanning_alert",
-        "SecretScanningAlertResolution": ".schemas.secret_scanning_alert_resolution",
+        "SecretScanningAlertResolutionResponse": ".schemas.secret_scanning_alert_resolution_response",
         "SecretScanningAlertState": ".schemas.secret_scanning_alert_state",
         "SecretScanningAlertWithMetadata": ".schemas.secret_scanning_alert_with_metadata",
         "SecretScanningBulkCreateOrgCustomPatternsRequest": ".schemas.secret_scanning_bulk_create_org_custom_patterns_request",

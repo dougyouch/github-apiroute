@@ -42,9 +42,11 @@ class AppsModels(TypedClient):
 
     def get_authenticated(
         self,
+        *,
+        client_id: str | None = None,
     ) -> Integration | None:
         """Get the authenticated app"""
-        return self._call("get_authenticated", "Integration | None")
+        return self._call("get_authenticated", "Integration | None", client_id=client_id)
 
     def create_from_manifest(
         self,
@@ -179,6 +181,7 @@ class AppsModels(TypedClient):
         self,
         installation_id: int,
         *,
+        client_id: str | None = None,
         body: AppsCreateInstallationAccessTokenRequest | None = None,
     ) -> InstallationToken:
         """Create an installation access token for an app"""
@@ -186,6 +189,7 @@ class AppsModels(TypedClient):
             "create_installation_access_token",
             "InstallationToken",
             installation_id=installation_id,
+            client_id=client_id,
             body=body,
         )
 
@@ -436,17 +440,23 @@ class AppsModels(TypedClient):
     def get_org_installation(
         self,
         org: str,
+        *,
+        client_id: str | None = None,
     ) -> Installation:
         """Get an organization installation for the authenticated app"""
-        return self._call("get_org_installation", "Installation", org=org)
+        return self._call("get_org_installation", "Installation", org=org, client_id=client_id)
 
     def get_repo_installation(
         self,
         owner: str,
         repo: str,
+        *,
+        client_id: str | None = None,
     ) -> Installation:
         """Get a repository installation for the authenticated app"""
-        return self._call("get_repo_installation", "Installation", owner=owner, repo=repo)
+        return self._call(
+            "get_repo_installation", "Installation", owner=owner, repo=repo, client_id=client_id
+        )
 
     def list_installations_for_authenticated_user(
         self,
@@ -593,6 +603,10 @@ class AppsModels(TypedClient):
     def get_user_installation(
         self,
         username: str,
+        *,
+        client_id: str | None = None,
     ) -> Installation:
         """Get a user installation for the authenticated app"""
-        return self._call("get_user_installation", "Installation", username=username)
+        return self._call(
+            "get_user_installation", "Installation", username=username, client_id=client_id
+        )

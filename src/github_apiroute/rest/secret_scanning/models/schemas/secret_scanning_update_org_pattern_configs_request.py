@@ -24,12 +24,14 @@ class SecretScanningUpdateOrgPatternConfigsRequest(BaseModel):
     # the entity and mitigate unintentionally overriding someone else's update.
     pattern_config_version: SecretScanningRowVersion | None = None
 
-    # Pattern settings for provider patterns.
+    # Settings for provider patterns. `token_type` and `push_protection_setting` are required
+    # for each pattern.
     provider_pattern_settings: (
         list[SecretScanningUpdateOrgPatternConfigsRequestProviderPatternSettingsItem] | None
     ) = None
 
-    # Pattern settings for custom patterns.
+    # Settings for custom patterns. `token_type`, `push_protection_setting`, and a non-empty
+    # `custom_pattern_version` are required for each pattern.
     custom_pattern_settings: (
         list[SecretScanningUpdateOrgPatternConfigsRequestCustomPatternSettingsItem] | None
     ) = None

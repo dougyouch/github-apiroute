@@ -22,17 +22,23 @@ class WebhookSecretScanningScanCompleted(BaseModel):
     action: Literal["completed"] | None
 
     # What type of scan was completed
-    type_: Literal["backfill", "custom-pattern-backfill", "pattern-version-backfill"] | None = (
-        Field(alias="type")
-    )
+    type_: (
+        Literal[
+            "backfill",
+            "custom-pattern-backfill",
+            "pattern-version-backfill",
+            "generic-secrets-backfill",
+        ]
+        | None
+    ) = Field(alias="type")
 
     # What type of content was scanned
-    source: Literal["git", "issues", "pull-requests", "discussions", "wiki"] | None
+    source: Literal["git", "issues", "pull-requests", "discussions", "wiki", "mixed"] | None
 
-    # The time that the alert was resolved in ISO 8601 format: `YYYY-MM-DDTHH:MM:SSZ`.
+    # The time that the scan started in ISO 8601 format: `YYYY-MM-DDTHH:MM:SSZ`.
     started_at: str | None
 
-    # The time that the alert was resolved in ISO 8601 format: `YYYY-MM-DDTHH:MM:SSZ`.
+    # The time that the scan completed in ISO 8601 format: `YYYY-MM-DDTHH:MM:SSZ`.
     completed_at: str | None
 
     # List of patterns that were updated. This will be empty for normal backfill scans or custom

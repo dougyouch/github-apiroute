@@ -455,6 +455,7 @@ if TYPE_CHECKING:
     from .schemas.secret_scanning_alert_metadata_value_item import (
         SecretScanningAlertMetadataValueItem,
     )
+    from .schemas.secret_scanning_alert_resolution import SecretScanningAlertResolution
     from .schemas.secret_scanning_alert_resolution_comment import (
         SecretScanningAlertResolutionComment,
     )
@@ -878,6 +879,18 @@ if TYPE_CHECKING:
     )
     from .schemas.webhook_code_scanning_alert_updated_assignment_alert_tool import (
         WebhookCodeScanningAlertUpdatedAssignmentAlertTool,
+    )
+    from .schemas.webhook_code_scanning_analysis_completed import (
+        WebhookCodeScanningAnalysisCompleted,
+    )
+    from .schemas.webhook_code_scanning_analysis_completed_code_scanning_analysis import (
+        WebhookCodeScanningAnalysisCompletedCodeScanningAnalysis,
+    )
+    from .schemas.webhook_code_scanning_analysis_completed_code_scanning_analysis_tools_item import (
+        WebhookCodeScanningAnalysisCompletedCodeScanningAnalysisToolsItem,
+    )
+    from .schemas.webhook_code_scanning_analysis_completed_code_scanning_analysis_workflow_run import (
+        WebhookCodeScanningAnalysisCompletedCodeScanningAnalysisWorkflowRun,
     )
     from .schemas.webhook_commit_comment_created import WebhookCommitCommentCreated
     from .schemas.webhook_commit_comment_created_comment import WebhookCommitCommentCreatedComment
@@ -5903,6 +5916,7 @@ __all__ = [
     "SecretScanningAlertAssignee",
     "SecretScanningAlertMetadata",
     "SecretScanningAlertMetadataValueItem",
+    "SecretScanningAlertResolution",
     "SecretScanningAlertResolutionComment",
     "SecretScanningAlertResolutionWebhook",
     "SecretScanningAlertWebhook",
@@ -6075,6 +6089,10 @@ __all__ = [
     "WebhookCodeScanningAlertUpdatedAssignmentAlertMostRecentInstanceMessage",
     "WebhookCodeScanningAlertUpdatedAssignmentAlertRule",
     "WebhookCodeScanningAlertUpdatedAssignmentAlertTool",
+    "WebhookCodeScanningAnalysisCompleted",
+    "WebhookCodeScanningAnalysisCompletedCodeScanningAnalysis",
+    "WebhookCodeScanningAnalysisCompletedCodeScanningAnalysisToolsItem",
+    "WebhookCodeScanningAnalysisCompletedCodeScanningAnalysisWorkflowRun",
     "WebhookCommitCommentCreated",
     "WebhookCommitCommentCreatedComment",
     "WebhookCommitCommentCreatedCommentReactions",
@@ -8298,6 +8316,7 @@ __getattr__, __dir__ = lazy_exports(
         "SecretScanningAlertAssignee": ".schemas.secret_scanning_alert_assignee",
         "SecretScanningAlertMetadata": ".schemas.secret_scanning_alert_metadata",
         "SecretScanningAlertMetadataValueItem": ".schemas.secret_scanning_alert_metadata_value_item",
+        "SecretScanningAlertResolution": ".schemas.secret_scanning_alert_resolution",
         "SecretScanningAlertResolutionComment": ".schemas.secret_scanning_alert_resolution_comment",
         "SecretScanningAlertResolutionWebhook": ".schemas.secret_scanning_alert_resolution_webhook",
         "SecretScanningAlertWebhook": ".schemas.secret_scanning_alert_webhook",
@@ -8470,6 +8489,10 @@ __getattr__, __dir__ = lazy_exports(
         "WebhookCodeScanningAlertUpdatedAssignmentAlertMostRecentInstanceMessage": ".schemas.webhook_code_scanning_alert_updated_assignment_alert_most_recent_instance_message",
         "WebhookCodeScanningAlertUpdatedAssignmentAlertRule": ".schemas.webhook_code_scanning_alert_updated_assignment_alert_rule",
         "WebhookCodeScanningAlertUpdatedAssignmentAlertTool": ".schemas.webhook_code_scanning_alert_updated_assignment_alert_tool",
+        "WebhookCodeScanningAnalysisCompleted": ".schemas.webhook_code_scanning_analysis_completed",
+        "WebhookCodeScanningAnalysisCompletedCodeScanningAnalysis": ".schemas.webhook_code_scanning_analysis_completed_code_scanning_analysis",
+        "WebhookCodeScanningAnalysisCompletedCodeScanningAnalysisToolsItem": ".schemas.webhook_code_scanning_analysis_completed_code_scanning_analysis_tools_item",
+        "WebhookCodeScanningAnalysisCompletedCodeScanningAnalysisWorkflowRun": ".schemas.webhook_code_scanning_analysis_completed_code_scanning_analysis_workflow_run",
         "WebhookCommitCommentCreated": ".schemas.webhook_commit_comment_created",
         "WebhookCommitCommentCreatedComment": ".schemas.webhook_commit_comment_created_comment",
         "WebhookCommitCommentCreatedCommentReactions": ".schemas.webhook_commit_comment_created_comment_reactions",

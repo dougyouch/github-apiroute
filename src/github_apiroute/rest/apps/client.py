@@ -25,6 +25,8 @@ class AppsSection(Section):
     @route("GET", "/app", operation="apps/get-authenticated")
     def get_authenticated(
         self,
+        *,
+        client_id: Annotated[str | None, Query("client_id")] = None,
     ) -> dict[str, Any]:
         """Get the authenticated app"""
         ...
@@ -168,6 +170,7 @@ class AppsSection(Section):
         self,
         installation_id: int,
         *,
+        client_id: Annotated[str | None, Query("client_id")] = None,
         body: dict[str, Any] | None = None,
     ) -> dict[str, Any]:
         """Create an installation access token for an app"""
@@ -447,6 +450,8 @@ class AppsSection(Section):
     def get_org_installation(
         self,
         org: str,
+        *,
+        client_id: Annotated[str | None, Query("client_id")] = None,
     ) -> dict[str, Any]:
         """Get an organization installation for the authenticated app"""
         ...
@@ -456,6 +461,8 @@ class AppsSection(Section):
         self,
         owner: str,
         repo: str,
+        *,
+        client_id: Annotated[str | None, Query("client_id")] = None,
     ) -> dict[str, Any]:
         """Get a repository installation for the authenticated app"""
         ...
@@ -616,6 +623,8 @@ class AppsSection(Section):
     def get_user_installation(
         self,
         username: str,
+        *,
+        client_id: Annotated[str | None, Query("client_id")] = None,
     ) -> dict[str, Any]:
         """Get a user installation for the authenticated app"""
         ...

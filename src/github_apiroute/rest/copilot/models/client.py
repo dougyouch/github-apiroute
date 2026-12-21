@@ -15,6 +15,7 @@ if TYPE_CHECKING:
         CopilotAddCopilotSeatsForUsersRequest,
         CopilotAddCopilotSeatsForUsersResponse,
         CopilotAddOrganizationsToEnterpriseCodingAgentPolicyRequest,
+        CopilotAddOrganizationsToEnterpriseCopilotInTheCloudPolicyRequest,
         CopilotCancelCopilotSeatAssignmentForTeamsRequest,
         CopilotCancelCopilotSeatAssignmentForTeamsResponse,
         CopilotCancelCopilotSeatAssignmentForUsersRequest,
@@ -27,6 +28,7 @@ if TYPE_CHECKING:
         CopilotOrganizationContentExclusionDetails,
         CopilotOrganizationDetails,
         CopilotRemoveOrganizationsFromEnterpriseCodingAgentPolicyRequest,
+        CopilotRemoveOrganizationsFromEnterpriseCopilotInTheCloudPolicyRequest,
         CopilotSeatDetails,
         CopilotSetCopilotCodingAgentPermissionsOrganizationRequest,
         CopilotSetCopilotCodingAgentSelectedRepositoriesForOrganizationRequest,
@@ -37,6 +39,7 @@ if TYPE_CHECKING:
         CopilotSetCopilotTeamCustomizationsResponse,
         CopilotSetEnterpriseCodeReviewPolicyRequest,
         CopilotSetEnterpriseCodingAgentPolicyRequest,
+        CopilotSetEnterpriseCopilotInTheCloudPolicyRequest,
         CopilotSetOrganizationCodeReviewPolicyRequest,
         CopilotSetOrganizationCodeReviewRunnerRequest,
         CopilotUpdateOrganizationCodeReviewSettingsRequest,
@@ -187,6 +190,45 @@ class CopilotModels(TypedClient):
         """Remove organizations from the enterprise coding agent policy"""
         return self._call(
             "remove_organizations_from_enterprise_coding_agent_policy",
+            None,
+            enterprise=enterprise,
+            body=body,
+        )
+
+    def set_enterprise_copilot_in_the_cloud_policy(
+        self,
+        enterprise: str,
+        *,
+        body: CopilotSetEnterpriseCopilotInTheCloudPolicyRequest,
+    ) -> None:
+        """Set the Copilot in the cloud policy for an enterprise"""
+        return self._call(
+            "set_enterprise_copilot_in_the_cloud_policy", None, enterprise=enterprise, body=body
+        )
+
+    def add_organizations_to_enterprise_copilot_in_the_cloud_policy(
+        self,
+        enterprise: str,
+        *,
+        body: CopilotAddOrganizationsToEnterpriseCopilotInTheCloudPolicyRequest,
+    ) -> None:
+        """Add organizations to the enterprise Copilot in the cloud policy"""
+        return self._call(
+            "add_organizations_to_enterprise_copilot_in_the_cloud_policy",
+            None,
+            enterprise=enterprise,
+            body=body,
+        )
+
+    def remove_organizations_from_enterprise_copilot_in_the_cloud_policy(
+        self,
+        enterprise: str,
+        *,
+        body: CopilotRemoveOrganizationsFromEnterpriseCopilotInTheCloudPolicyRequest,
+    ) -> None:
+        """Remove organizations from the enterprise Copilot in the cloud policy"""
+        return self._call(
+            "remove_organizations_from_enterprise_copilot_in_the_cloud_policy",
             None,
             enterprise=enterprise,
             body=body,

@@ -149,8 +149,7 @@ class AppPermissions(BaseModel):
     organization_copilot_agent_settings: Literal["read", "write"] | None = None
 
     # The level of permission to grant the access token to make Copilot requests billed to the
-    # organization where the app is installed. This property is in public preview and is subject
-    # to change.
+    # organization where the app is installed.
     organization_copilot_requests: Literal["read"] | None = None
 
     # The level of permission to grant the access token for managing external custom properties

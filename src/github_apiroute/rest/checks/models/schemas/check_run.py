@@ -38,7 +38,14 @@ class CheckRun(BaseModel):
     status: Literal["queued", "in_progress", "completed", "waiting", "requested", "pending"] | None
     conclusion: (
         Literal[
-            "success", "failure", "neutral", "cancelled", "skipped", "timed_out", "action_required"
+            "success",
+            "failure",
+            "neutral",
+            "cancelled",
+            "skipped",
+            "timed_out",
+            "action_required",
+            "stale",
         ]
         | None
     )

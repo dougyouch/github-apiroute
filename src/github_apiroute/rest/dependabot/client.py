@@ -507,3 +507,46 @@ class DependabotSection(Section):
     ) -> None:
         """Delete a repository secret"""
         ...
+
+    @route(
+        "POST",
+        "/repos/{owner}/{repo}/dependabot/updates",
+        operation="dependabot/trigger-version-update",
+    )
+    def trigger_version_update(
+        self,
+        owner: str,
+        repo: str,
+        *,
+        body: dict[str, Any],
+    ) -> dict[str, Any]:
+        """Trigger a Dependabot version update"""
+        ...
+
+    @route(
+        "POST",
+        "/repos/{owner}/{repo}/dependabot/updates/multi-ecosystem-groups/{group_name}",
+        operation="dependabot/trigger-multi-ecosystem-group-update",
+    )
+    def trigger_multi_ecosystem_group_update(
+        self,
+        owner: str,
+        repo: str,
+        group_name: str,
+    ) -> dict[str, Any]:
+        """Trigger Dependabot version updates for a multi-ecosystem group"""
+        ...
+
+    @route(
+        "GET",
+        "/repos/{owner}/{repo}/dependabot/updates/{update_job_id}",
+        operation="dependabot/get-update-job",
+    )
+    def get_update_job(
+        self,
+        owner: str,
+        repo: str,
+        update_job_id: int,
+    ) -> dict[str, Any]:
+        """Get a Dependabot version update job"""
+        ...

@@ -171,6 +171,48 @@ class CopilotSection(Section):
         ...
 
     @route(
+        "PUT",
+        "/enterprises/{enterprise}/copilot/policies/copilot_in_the_cloud",
+        operation="copilot/set-enterprise-copilot-in-the-cloud-policy",
+    )
+    def set_enterprise_copilot_in_the_cloud_policy(
+        self,
+        enterprise: str,
+        *,
+        body: dict[str, Any],
+    ) -> None:
+        """Set the Copilot in the cloud policy for an enterprise"""
+        ...
+
+    @route(
+        "POST",
+        "/enterprises/{enterprise}/copilot/policies/copilot_in_the_cloud/organizations",
+        operation="copilot/add-organizations-to-enterprise-copilot-in-the-cloud-policy",
+    )
+    def add_organizations_to_enterprise_copilot_in_the_cloud_policy(
+        self,
+        enterprise: str,
+        *,
+        body: dict[str, Any],
+    ) -> None:
+        """Add organizations to the enterprise Copilot in the cloud policy"""
+        ...
+
+    @route(
+        "DELETE",
+        "/enterprises/{enterprise}/copilot/policies/copilot_in_the_cloud/organizations",
+        operation="copilot/remove-organizations-from-enterprise-copilot-in-the-cloud-policy",
+    )
+    def remove_organizations_from_enterprise_copilot_in_the_cloud_policy(
+        self,
+        enterprise: str,
+        *,
+        body: dict[str, Any],
+    ) -> None:
+        """Remove organizations from the enterprise Copilot in the cloud policy"""
+        ...
+
+    @route(
         "GET", "/orgs/{org}/copilot/billing", operation="copilot/get-copilot-organization-details"
     )
     def get_copilot_organization_details(

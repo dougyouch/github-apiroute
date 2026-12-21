@@ -21,3 +21,7 @@ class CodeScanningAiScanEnablement(BaseModel):
 
     # Whether the full repository AI Scan is enabled for the repository.
     repository_scan: Literal["enabled", "disabled"] | None = None
+
+    # Whether the default branch is rescanned with AI Scan on a weekly schedule. Each scan uses
+    # AI credits.
+    scheduled_repository_scan: Literal["enabled", "disabled"] | None = None

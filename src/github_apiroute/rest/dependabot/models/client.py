@@ -18,6 +18,7 @@ if TYPE_CHECKING:
         DependabotListOrgSecretsResponse,
         DependabotListRepoSecretsResponse,
         DependabotListSelectedReposForOrgSecretResponse,
+        DependabotMultiEcosystemGroupUpdate,
         DependabotPublicKey,
         DependabotRepositoryAccessDetails,
         DependabotRunnerSettings,
@@ -26,6 +27,8 @@ if TYPE_CHECKING:
         DependabotSetRepositoryAccessDefaultLevelForEnterpriseRequest,
         DependabotSetRepositoryAccessDefaultLevelRequest,
         DependabotSetSelectedReposForOrgSecretRequest,
+        DependabotTriggerVersionUpdateRequest,
+        DependabotUpdateJob,
         DependabotUpdateRepositoryAccessForEnterpriseRequest,
         DependabotUpdateRepositoryAccessForOrgRequest,
         EmptyObject,
@@ -536,4 +539,46 @@ class DependabotModels(TypedClient):
         """Delete a repository secret"""
         return self._call(
             "delete_repo_secret", None, owner=owner, repo=repo, secret_name=secret_name
+        )
+
+    def trigger_version_update(
+        self,
+        owner: str,
+        repo: str,
+        *,
+        body: DependabotTriggerVersionUpdateRequest,
+    ) -> DependabotUpdateJob:
+        """Trigger a Dependabot version update"""
+        return self._call(
+            "trigger_version_update", "DependabotUpdateJob", owner=owner, repo=repo, body=body
+        )
+
+    def trigger_multi_ecosystem_group_update(
+        self,
+        owner: str,
+        repo: str,
+        group_name: str,
+    ) -> DependabotMultiEcosystemGroupUpdate:
+        """Trigger Dependabot version updates for a multi-ecosystem group"""
+        return self._call(
+            "trigger_multi_ecosystem_group_update",
+            "DependabotMultiEcosystemGroupUpdate",
+            owner=owner,
+            repo=repo,
+            group_name=group_name,
+        )
+
+    def get_update_job(
+        self,
+        owner: str,
+        repo: str,
+        update_job_id: int,
+    ) -> DependabotUpdateJob:
+        """Get a Dependabot version update job"""
+        return self._call(
+            "get_update_job",
+            "DependabotUpdateJob",
+            owner=owner,
+            repo=repo,
+            update_job_id=update_job_id,
         )

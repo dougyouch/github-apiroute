@@ -26,6 +26,12 @@ if TYPE_CHECKING:
     from .schemas.copilot_add_organizations_to_enterprise_coding_agent_policy_request_custom_properties_item import (
         CopilotAddOrganizationsToEnterpriseCodingAgentPolicyRequestCustomPropertiesItem,
     )
+    from .schemas.copilot_add_organizations_to_enterprise_copilot_in_the_cloud_policy_request import (
+        CopilotAddOrganizationsToEnterpriseCopilotInTheCloudPolicyRequest,
+    )
+    from .schemas.copilot_add_organizations_to_enterprise_copilot_in_the_cloud_policy_request_custom_properties_item import (
+        CopilotAddOrganizationsToEnterpriseCopilotInTheCloudPolicyRequestCustomPropertiesItem,
+    )
     from .schemas.copilot_cancel_copilot_seat_assignment_for_teams_request import (
         CopilotCancelCopilotSeatAssignmentForTeamsRequest,
     )
@@ -68,6 +74,12 @@ if TYPE_CHECKING:
     from .schemas.copilot_remove_organizations_from_enterprise_coding_agent_policy_request_custom_properties_item import (
         CopilotRemoveOrganizationsFromEnterpriseCodingAgentPolicyRequestCustomPropertiesItem,
     )
+    from .schemas.copilot_remove_organizations_from_enterprise_copilot_in_the_cloud_policy_request import (
+        CopilotRemoveOrganizationsFromEnterpriseCopilotInTheCloudPolicyRequest,
+    )
+    from .schemas.copilot_remove_organizations_from_enterprise_copilot_in_the_cloud_policy_request_custom_properties_item import (
+        CopilotRemoveOrganizationsFromEnterpriseCopilotInTheCloudPolicyRequestCustomPropertiesItem,
+    )
     from .schemas.copilot_seat_details import CopilotSeatDetails
     from .schemas.copilot_set_copilot_coding_agent_permissions_organization_request import (
         CopilotSetCopilotCodingAgentPermissionsOrganizationRequest,
@@ -101,6 +113,9 @@ if TYPE_CHECKING:
     )
     from .schemas.copilot_set_enterprise_coding_agent_policy_request import (
         CopilotSetEnterpriseCodingAgentPolicyRequest,
+    )
+    from .schemas.copilot_set_enterprise_copilot_in_the_cloud_policy_request import (
+        CopilotSetEnterpriseCopilotInTheCloudPolicyRequest,
     )
     from .schemas.copilot_set_organization_code_review_policy_request import (
         CopilotSetOrganizationCodeReviewPolicyRequest,
@@ -139,6 +154,8 @@ __all__ = [
     "CopilotAddCopilotSeatsForUsersResponse",
     "CopilotAddOrganizationsToEnterpriseCodingAgentPolicyRequest",
     "CopilotAddOrganizationsToEnterpriseCodingAgentPolicyRequestCustomPropertiesItem",
+    "CopilotAddOrganizationsToEnterpriseCopilotInTheCloudPolicyRequest",
+    "CopilotAddOrganizationsToEnterpriseCopilotInTheCloudPolicyRequestCustomPropertiesItem",
     "CopilotCancelCopilotSeatAssignmentForTeamsRequest",
     "CopilotCancelCopilotSeatAssignmentForTeamsResponse",
     "CopilotCancelCopilotSeatAssignmentForUsersRequest",
@@ -155,6 +172,8 @@ __all__ = [
     "CopilotOrganizationSeatBreakdown",
     "CopilotRemoveOrganizationsFromEnterpriseCodingAgentPolicyRequest",
     "CopilotRemoveOrganizationsFromEnterpriseCodingAgentPolicyRequestCustomPropertiesItem",
+    "CopilotRemoveOrganizationsFromEnterpriseCopilotInTheCloudPolicyRequest",
+    "CopilotRemoveOrganizationsFromEnterpriseCopilotInTheCloudPolicyRequestCustomPropertiesItem",
     "CopilotSeatDetails",
     "CopilotSetCopilotCodingAgentPermissionsOrganizationRequest",
     "CopilotSetCopilotCodingAgentSelectedRepositoriesForOrganizationRequest",
@@ -167,6 +186,7 @@ __all__ = [
     "CopilotSetCopilotTeamCustomizationsResponsePluginAssignmentsValue",
     "CopilotSetEnterpriseCodeReviewPolicyRequest",
     "CopilotSetEnterpriseCodingAgentPolicyRequest",
+    "CopilotSetEnterpriseCopilotInTheCloudPolicyRequest",
     "CopilotSetOrganizationCodeReviewPolicyRequest",
     "CopilotSetOrganizationCodeReviewRunnerRequest",
     "CopilotUpdateOrganizationCodeReviewSettingsRequest",
@@ -194,6 +214,8 @@ __getattr__, __dir__ = lazy_exports(
         "CopilotAddCopilotSeatsForUsersResponse": ".schemas.copilot_add_copilot_seats_for_users_response",
         "CopilotAddOrganizationsToEnterpriseCodingAgentPolicyRequest": ".schemas.copilot_add_organizations_to_enterprise_coding_agent_policy_request",
         "CopilotAddOrganizationsToEnterpriseCodingAgentPolicyRequestCustomPropertiesItem": ".schemas.copilot_add_organizations_to_enterprise_coding_agent_policy_request_custom_properties_item",
+        "CopilotAddOrganizationsToEnterpriseCopilotInTheCloudPolicyRequest": ".schemas.copilot_add_organizations_to_enterprise_copilot_in_the_cloud_policy_request",
+        "CopilotAddOrganizationsToEnterpriseCopilotInTheCloudPolicyRequestCustomPropertiesItem": ".schemas.copilot_add_organizations_to_enterprise_copilot_in_the_cloud_policy_request_custom_properties_item",
         "CopilotCancelCopilotSeatAssignmentForTeamsRequest": ".schemas.copilot_cancel_copilot_seat_assignment_for_teams_request",
         "CopilotCancelCopilotSeatAssignmentForTeamsResponse": ".schemas.copilot_cancel_copilot_seat_assignment_for_teams_response",
         "CopilotCancelCopilotSeatAssignmentForUsersRequest": ".schemas.copilot_cancel_copilot_seat_assignment_for_users_request",
@@ -210,6 +232,8 @@ __getattr__, __dir__ = lazy_exports(
         "CopilotOrganizationSeatBreakdown": ".schemas.copilot_organization_seat_breakdown",
         "CopilotRemoveOrganizationsFromEnterpriseCodingAgentPolicyRequest": ".schemas.copilot_remove_organizations_from_enterprise_coding_agent_policy_request",
         "CopilotRemoveOrganizationsFromEnterpriseCodingAgentPolicyRequestCustomPropertiesItem": ".schemas.copilot_remove_organizations_from_enterprise_coding_agent_policy_request_custom_properties_item",
+        "CopilotRemoveOrganizationsFromEnterpriseCopilotInTheCloudPolicyRequest": ".schemas.copilot_remove_organizations_from_enterprise_copilot_in_the_cloud_policy_request",
+        "CopilotRemoveOrganizationsFromEnterpriseCopilotInTheCloudPolicyRequestCustomPropertiesItem": ".schemas.copilot_remove_organizations_from_enterprise_copilot_in_the_cloud_policy_request_custom_properties_item",
         "CopilotSeatDetails": ".schemas.copilot_seat_details",
         "CopilotSetCopilotCodingAgentPermissionsOrganizationRequest": ".schemas.copilot_set_copilot_coding_agent_permissions_organization_request",
         "CopilotSetCopilotCodingAgentSelectedRepositoriesForOrganizationRequest": ".schemas.copilot_set_copilot_coding_agent_selected_repositories_for_organization_request",
@@ -222,6 +246,7 @@ __getattr__, __dir__ = lazy_exports(
         "CopilotSetCopilotTeamCustomizationsResponsePluginAssignmentsValue": ".schemas.copilot_set_copilot_team_customizations_response_plugin_assignments_value",
         "CopilotSetEnterpriseCodeReviewPolicyRequest": ".schemas.copilot_set_enterprise_code_review_policy_request",
         "CopilotSetEnterpriseCodingAgentPolicyRequest": ".schemas.copilot_set_enterprise_coding_agent_policy_request",
+        "CopilotSetEnterpriseCopilotInTheCloudPolicyRequest": ".schemas.copilot_set_enterprise_copilot_in_the_cloud_policy_request",
         "CopilotSetOrganizationCodeReviewPolicyRequest": ".schemas.copilot_set_organization_code_review_policy_request",
         "CopilotSetOrganizationCodeReviewRunnerRequest": ".schemas.copilot_set_organization_code_review_runner_request",
         "CopilotUpdateOrganizationCodeReviewSettingsRequest": ".schemas.copilot_update_organization_code_review_settings_request",

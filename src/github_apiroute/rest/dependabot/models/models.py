@@ -29,6 +29,7 @@ if TYPE_CHECKING:
     from .schemas.dependabot_list_selected_repos_for_org_secret_response import (
         DependabotListSelectedReposForOrgSecretResponse,
     )
+    from .schemas.dependabot_multi_ecosystem_group_update import DependabotMultiEcosystemGroupUpdate
     from .schemas.dependabot_public_key import DependabotPublicKey
     from .schemas.dependabot_repository_access_details import DependabotRepositoryAccessDetails
     from .schemas.dependabot_runner_settings import DependabotRunnerSettings
@@ -43,6 +44,11 @@ if TYPE_CHECKING:
     from .schemas.dependabot_set_selected_repos_for_org_secret_request import (
         DependabotSetSelectedReposForOrgSecretRequest,
     )
+    from .schemas.dependabot_trigger_version_update_request import (
+        DependabotTriggerVersionUpdateRequest,
+    )
+    from .schemas.dependabot_update_job import DependabotUpdateJob
+    from .schemas.dependabot_update_job_errors_item import DependabotUpdateJobErrorsItem
     from .schemas.dependabot_update_repository_access_for_enterprise_request import (
         DependabotUpdateRepositoryAccessForEnterpriseRequest,
     )
@@ -63,6 +69,7 @@ __all__ = [
     "DependabotListOrgSecretsResponse",
     "DependabotListRepoSecretsResponse",
     "DependabotListSelectedReposForOrgSecretResponse",
+    "DependabotMultiEcosystemGroupUpdate",
     "DependabotPublicKey",
     "DependabotRepositoryAccessDetails",
     "DependabotRunnerSettings",
@@ -71,6 +78,9 @@ __all__ = [
     "DependabotSetRepositoryAccessDefaultLevelForEnterpriseRequest",
     "DependabotSetRepositoryAccessDefaultLevelRequest",
     "DependabotSetSelectedReposForOrgSecretRequest",
+    "DependabotTriggerVersionUpdateRequest",
+    "DependabotUpdateJob",
+    "DependabotUpdateJobErrorsItem",
     "DependabotUpdateRepositoryAccessForEnterpriseRequest",
     "DependabotUpdateRepositoryAccessForOrgRequest",
     "EmptyObject",
@@ -92,6 +102,7 @@ __getattr__, __dir__ = lazy_exports(
         "DependabotListOrgSecretsResponse": ".schemas.dependabot_list_org_secrets_response",
         "DependabotListRepoSecretsResponse": ".schemas.dependabot_list_repo_secrets_response",
         "DependabotListSelectedReposForOrgSecretResponse": ".schemas.dependabot_list_selected_repos_for_org_secret_response",
+        "DependabotMultiEcosystemGroupUpdate": ".schemas.dependabot_multi_ecosystem_group_update",
         "DependabotPublicKey": ".schemas.dependabot_public_key",
         "DependabotRepositoryAccessDetails": ".schemas.dependabot_repository_access_details",
         "DependabotRunnerSettings": ".schemas.dependabot_runner_settings",
@@ -100,6 +111,9 @@ __getattr__, __dir__ = lazy_exports(
         "DependabotSetRepositoryAccessDefaultLevelForEnterpriseRequest": ".schemas.dependabot_set_repository_access_default_level_for_enterprise_request",
         "DependabotSetRepositoryAccessDefaultLevelRequest": ".schemas.dependabot_set_repository_access_default_level_request",
         "DependabotSetSelectedReposForOrgSecretRequest": ".schemas.dependabot_set_selected_repos_for_org_secret_request",
+        "DependabotTriggerVersionUpdateRequest": ".schemas.dependabot_trigger_version_update_request",
+        "DependabotUpdateJob": ".schemas.dependabot_update_job",
+        "DependabotUpdateJobErrorsItem": ".schemas.dependabot_update_job_errors_item",
         "DependabotUpdateRepositoryAccessForEnterpriseRequest": ".schemas.dependabot_update_repository_access_for_enterprise_request",
         "DependabotUpdateRepositoryAccessForOrgRequest": ".schemas.dependabot_update_repository_access_for_org_request",
         "EmptyObject": "...models.schemas.empty_object",

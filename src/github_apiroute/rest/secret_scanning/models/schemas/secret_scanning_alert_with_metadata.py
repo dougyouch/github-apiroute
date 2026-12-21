@@ -18,7 +18,7 @@ from ....models.schemas.secret_scanning_alert_metadata import SecretScanningAler
 from .nullable_secret_scanning_first_detected_location import (
     NullableSecretScanningFirstDetectedLocation,
 )
-from .secret_scanning_alert_resolution import SecretScanningAlertResolution
+from .secret_scanning_alert_resolution_response import SecretScanningAlertResolutionResponse
 from .secret_scanning_alert_state import SecretScanningAlertState
 
 __all__ = ["SecretScanningAlertWithMetadata"]
@@ -49,8 +49,9 @@ class SecretScanningAlertWithMetadata(BaseModel):
     # the state to `resolved`.
     state: SecretScanningAlertState | None = None
 
-    # **Required when the `state` is `resolved`.** The reason for resolving the alert.
-    resolution: SecretScanningAlertResolution | None = None
+    # The reason the alert was resolved, or `null` if the alert is open. Only GitHub can set
+    # `pattern_edited`, `pattern_deleted`, or `hidden_by_config`.
+    resolution: SecretScanningAlertResolutionResponse | None = None
 
     # The time that the alert was resolved in ISO 8601 format: `YYYY-MM-DDTHH:MM:SSZ`.
     resolved_at: str | None = None

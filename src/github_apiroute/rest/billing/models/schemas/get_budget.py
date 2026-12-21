@@ -33,9 +33,12 @@ class GetBudget(BaseModel):
         | None
     )
 
-    # For organization scope, the organization login; for repository scope, the owner/repository
-    # name; and for cost_center and multi_user_cost_center scopes, the cost center UUID.
+    # The name of the entity to apply the budget to
     budget_entity_name: str | None
+
+    # The cost center UUID. When available, this field is returned by the enterprise get-budget
+    # endpoint for `cost_center` and `multi_user_cost_center` budgets.
+    budget_entity_id: str | None = None
 
     # The user login when the budget is scoped to a single user (`user` scope).
     user: str | None = None
