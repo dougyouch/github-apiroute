@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.14.0](https://github.com/dougyouch/github-apiroute/compare/v0.13.0...v0.14.0) (2026-12-28)
+
+### Features
+
+- feat(specs): update clients from GitHub's latest API specs (30facee)
+
 ## [0.13.0](https://github.com/dougyouch/github-apiroute/compare/v0.12.0...v0.13.0) (2026-12-21)
 
 ### Features
